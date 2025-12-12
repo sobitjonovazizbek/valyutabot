@@ -1,0 +1,28 @@
+[Unit]
+Description=Tezkor Valyuta Konvertori va Ogohlantirish Boti
+After=network.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/tg_botim
+Environment="PATH=/root/tg_botim/venv/bin"
+ExecStart=/root/tg_botim/venv/bin/python3 /root/tg_botim/bot.py
+Restart=always
+RestartSec=10
+StartLimitInterval=200
+StartLimitBurst=5
+
+# Logging
+StandardOutput=append:/var/log/currency_bot.log
+StandardError=append:/var/log/currency_bot_error.log
+SyslogIdentifier=currency_bot
+
+# Security
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
+
